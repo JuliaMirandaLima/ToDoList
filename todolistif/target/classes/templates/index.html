@@ -10,7 +10,7 @@
     </head>
     <body>
         <div class="container">
-            <h1>📋 Minha Lista de Tarefas</h1>
+            <h1>Minha Lista de Tarefas</h1>
             
             <form method="post" action="/create">
                 <h2>Criar Nova Tarefa</h2>
@@ -24,7 +24,7 @@
                     <input type="datetime-local" id="deadLine" name="deadLine" required/>
                 </div>
                 
-                <button type="submit">➕ Adicionar Tarefa</button>
+                <button type="submit">Adicionar Tarefa</button>
             </form> 
 
             <hr class="section-divider">
@@ -33,10 +33,10 @@
             <table>
                 <thead>
                     <tr>
-                        <th>📝 Título</th>
-                        <th>📅 Criada em</th>
-                        <th>⏰ Prazo</th>
-                        <th>⚙️ Ações</th>
+                        <th>Título</th>
+                        <th>Criada em</th>
+                        <th>Prazo</th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -45,8 +45,8 @@
                         <td th:text = "${#temporals.format(todo.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
                         <td th:text = "${#temporals.format(todo.deadLine, 'dd/MM/yyyy HH:mm')}"></td>
                         <td>
-                            <a th:href="@{/edit/{id}(id=${todo.id})}"> Editar</a>
-                            <a class="btn-delete" th:href="@{/delete/{id}(id=${todo.id})}" onclick="return confirm('Tem certeza que deseja deletar esta tarefa?')"> Delete</a>
+                            <a th:href="@{/edit/{id}(id=${todo.id})}">Editar</a>
+                            <a class="btn-delete" th:href="@{/delete/{id}(id=${todo.id})}" onclick="return confirm('Tem certeza que deseja deletar esta tarefa?')">Deletar</a>
                         </td>
                     </tr>
                 </tbody>
