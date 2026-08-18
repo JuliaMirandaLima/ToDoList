@@ -3,27 +3,35 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Editar Tarefa</title>
+        <title>Editar Tarefa - ToDo List IF</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/style.css">
     </head>
     <body>
-        <form method="post" action="/update">
-            <!-- campos escondidos: sem o id o save() cria uma tarefa nova em vez de alterar; -->
-            <!-- sem o createdAt a data de criação seria sobrescrita com "agora" -->
-            <input type="hidden" name="id" th:value="${todo.id}"/>
-            <input type="hidden" name="createdAt" th:value="${#temporals.format(todo.createdAt, 'yyyy-MM-dd''T''HH:mm')}"/>
+        <div class="container">
+            <h1>✏️ Editar Tarefa</h1>
+            
+            <form method="post" action="/update">
+                <!-- campos escondidos: sem o id o save() cria uma tarefa nova em vez de alterar; -->
+                <!-- sem o createdAt a data de criação seria sobrescrita com "agora" -->
+                <input type="hidden" name="id" th:value="${todo.id}"/>
+                <input type="hidden" name="createdAt" th:value="${#temporals.format(todo.createdAt, 'yyyy-MM-dd''T''HH:mm')}"/>
 
-            <label>Tarefa</label>
-            <input type="text" name="title" th:value="${todo.title}"/><br>
+                <div class="form-group">
+                    <label for="title">Título da Tarefa</label>
+                    <input type="text" id="title" name="title" th:value="${todo.title}" required/>
+                </div>
 
-            <label>Prazo</label>
-            <input type="datetime-local" name="deadLine" th:value="${#temporals.format(todo.deadLine, 'yyyy-MM-dd''T''HH:mm')}"/><br>
+                <div class="form-group">
+                    <label for="deadLine">Prazo para Conclusão</label>
+                    <input type="datetime-local" id="deadLine" name="deadLine" th:value="${#temporals.format(todo.deadLine, 'yyyy-MM-dd''T''HH:mm')}" required/>
+                </div>
 
-            <button type="submit">Salvar alteração</button>
-        </form>
+                <button type="submit">💾 Salvar Alterações</button>
+            </form>
 
-        <br>
-        <a href="/">Voltar para a lista</a>
+            <a href="/" class="back-link">← Voltar para a lista</a>
+        </div>
     </body>
 </html>

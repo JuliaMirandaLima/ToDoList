@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Erro 404 - Página não encontrada</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+            }
+            
+            .container {
+                text-align: center;
+                background: white;
+                border-radius: 10px;
+                padding: 40px 20px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+                max-width: 600px;
+            }
+            
+            .error-image {
+                margin-bottom: 30px;
+            }
+            
+            .error-image img {
+                max-width: 100%;
+                height: auto;
+                max-height: 300px;
+            }
+            
+            h1 {
+                color: #333;
+                font-size: 2.5em;
+                margin-bottom: 10px;
+            }
+            
+            .status {
+                color: #667eea;
+                font-size: 1.5em;
+                margin-bottom: 20px;
+                font-weight: bold;
+            }
+            
+            p {
+                color: #666;
+                font-size: 1.1em;
+                margin-bottom: 30px;
+                line-height: 1.6;
+            }
+            
+            .button-group {
+                display: flex;
+                gap: 10px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            a, button {
+                display: inline-block;
+                padding: 12px 30px;
+                margin: 10px 5px;
+                text-decoration: none;
+                border: none;
+                border-radius: 5px;
+                font-size: 1em;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+            
+            .btn-primary {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+            }
+            
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            }
+            
+            .btn-secondary {
+                background: #f0f0f0;
+                color: #333;
+                border: 2px solid #667eea;
+            }
+            
+            .btn-secondary:hover {
+                background: #667eea;
+                color: white;
+                transform: translateY(-2px);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="error-image">
+                <img src="https://http.dog/404.jpg" alt="Erro 404">
+            </div>
+            
+            <div class="status">
+                <span th:if="${status}" th:text="'Erro ' + ${status}">Erro 404</span>
+                <span th:if="!${status}">Erro 404</span>
+            </div>
+            
+            <h1>Página não encontrada</h1>
+            
+            <p th:if="${message}" th:text="${message}">
+                A página que você está procurando não existe ou foi removida.
+            </p>
+            <p th:if="!${message}">
+                A página que você está procurando não existe ou foi removida. Por favor, verifique a URL e tente novamente.
+            </p>
+            
+            <div class="button-group">
+                <a href="/" class="btn-primary">Voltar para a página inicial</a>
+                <button onclick="history.back()" class="btn-secondary">Voltar</button>
+            </div>
+        </div>
+    </body>
+</html>

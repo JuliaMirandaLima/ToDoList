@@ -2,7 +2,6 @@ package br.edu.ifpr.todolistif.controller;
 
 import java.util.List;
 import java.util.Map;
-import java.util.NoSuchElementException;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -11,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import br.edu.ifpr.todolistif.model.Todo;
 import br.edu.ifpr.todolistif.repository.TodoRepository;
+import br.edu.ifpr.todolistif.exception.EntityNotFoundException;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
@@ -42,7 +42,7 @@ public class TodoController {
     @GetMapping("/edit/{id}")
     public ModelAndView edit(@PathVariable Long id) {
         Todo todo = todoRepository.findById(id)
-                .orElseThrow(() -> new NoSuchElementException("Tarefa não encontrada: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Tarefa com ID " + id + " não encontrada"));
         return new ModelAndView("edit", Map.of("todo", todo));
     }
 
@@ -50,6 +50,16 @@ public class TodoController {
     @PostMapping("/update")
     public String update(@ModelAttribute Todo todo) {
         todoRepository.save(todo); // como o id vem preenchido, o JPA faz um UPDATE em vez de um INSERT
+        return "redirect:/";
+    }
+
+    // deleta uma tarefa
+    @GetMapping("/delete/{id}")
+    public String delete(@PathVariable Long id) {
+        if (!todoRepository.existsById(id)) {
+            throw new EntityNotFoundException("Tarefa com ID " + id + " não encontrada para exclusão");
+        }
+        todoRepository.deleteById(id);
         return "redirect:/";
     }
 
